@@ -1,0 +1,305 @@
+mission "Xenophile Quarg Intro"
+	minor
+	source
+		attributes "human quarg"
+		not attributes "ringworld"
+	to offer
+		has "First Contact: Quarg: offered"
+	on offer
+		conversation
+			`Do you want to ask a quarg about having sex with aliens?`
+			choice
+				`	Yes.`
+				`	No.`
+					decline
+			`You wave down a Quarg and it walks over. "Hail. What do you seek, human?"`
+			`You ask about sex with other species. The Quarg stares quietly at you for a moment, then speaks again after a single sideways blink. "It is strange how frequent humans come to us with these questions. Not often, but compared to other species it is an anomaly. Though I suppose if you humans would rather 'Make love not war', as you say, then this is behavior we should enable.`
+			`"If you find yourself in other corners of the galaxy, know that in regions where two or more species mingle, there exists a program that fosters mating between them. It is called 'XENOSCUM', and it can be accessed from the job board. We have no idea who the creator of this program is, nor how they managed to propagate their program throughout the galaxy."`
+			`"Otherwise, you can try courting a mate the traditional way, get to know them, earn their trust and affection. Though I must warn it is far more difficult to get someone of a different species to consider mating than it is your own."`
+			`The Quarg turns to leave before adding "Oh and before you ask, no Quarg here is interested in mating with humans, but if you ever find yourself on one of our ringworlds, then statistically you are almost guaranteed to find one. I cannot fathom why, but every culture has its outliers, and we are no exception."`
+
+mission "Xenophile Quarg Hookup"
+	job
+	repeat
+	name "XENOSCUM: hook up with a Quarg"
+	description "Use a matchmaking app to hook up with a Quarg. Only 10 credits per use! (Disclaimer: The payment is non-refundable, XENOSCUM does not guarantee a match. Interspecies mating should only be done with a doctor's approval.)"
+	source
+		attributes quarg ringworld
+		not attributes "human quarg"
+	on accept
+		payment -10
+		action
+			"scored with alien" ++
+		conversation
+			`Given the vast population of this ringworld, it should come as no suprise that you find a Quarg who wants to mate with you. You meet up with it in its sleeping chambers and commence with the coitus.`
+			`Having sex with a Quarg is much like conversing with one: It is very mysterious and often leaves you unsatisfied.`
+				decline
+
+	on daily
+		fail
+
+
+mission "Xenophile Hai Hookup"
+	job
+	repeat
+	name "XENOSCUM: hook up with a Hai"
+	description "Use a matchmaking app to hook up with a Hai. Only 10 credits per use! (Disclaimer: The payment is non-refundable, XENOSCUM does not guarantee a match. Interspecies mating should only be done with a doctor's approval.)"
+	source
+		attributes "hai"
+	on accept
+		payment -10
+		conversation
+			`You open up the app and start filling out information. You are a human pilot of unspecified gender looking for a Hai...`
+			choice
+				`	"Male"`
+					goto male
+				`	"Female"`
+					goto female
+				`	"On second thought, I'd rather not..."`
+					decline
+			label male
+			branch hitmale
+				random < 40
+			`Unfortunately, you could not find a male Hai who was interested in hooking up with you. Better luck next time!`
+				decline
+			label hitmale
+			action
+				"scored with alien" ++
+			branch fleas
+				random < 50
+			`You are amazed at what he could do with his tail...`
+				decline
+
+			label female
+			branch hitfemale
+				random < 40
+			`Unfortunately, you could not find a female Hai who was interested in hooking up with you. Better luck next time!`
+				decline
+			label hitfemale
+			action
+				"scored with alien" ++
+			branch fleas
+				random < 50
+			`You are amazed at what she could do with her tail...`
+				decline
+
+			label fleas
+			`The following morning, the intense itching in your private areas inform you far too late that the Hai you spent the night with was infested with fleas. Hopefully you can find a shop at the spaceport that carries medicated shampoo.`
+				decline
+	
+	on daily
+		fail
+
+mission "Xenophile Saryd Hookup"
+	job
+	repeat
+	name "XENOSCUM: hook up with a Saryd"
+	description "Use a matchmaking app to hook up with a Saryd. Only 10 credits per use! (Disclaimer: The payment is non-refundable, XENOSCUM does not guarantee a match. Interspecies mating should only be done with a doctor's approval.)"
+	source
+		attributes "saryd"
+	to accept
+		has "Coalition: First Contact: done"
+	on accept
+		payment -10
+		conversation
+			`You open up the app and start filling out information. You are a human pilot of unspecified gender looking for a Saryd...`
+			choice
+				`	"Male"`
+					goto male
+				`	"Female"`
+					goto female
+				`	"On second thought, I'd rather not..."`
+					decline
+			label male
+			branch hitmale
+				random < 40
+			`Unfortunately, you could not find a male Saryd who was interested in hooking up with you. Better luck next time!`
+				decline
+			label hitmale
+			action
+				"scored with alien" ++
+			goto sex
+
+			label female
+			branch hitfemale
+				random < 40
+			`Unfortunately, you could not find a female Saryd who was interested in hooking up with you. Better luck next time!`
+				decline
+			label hitfemale
+			action
+				"scored with alien" ++
+			goto sex
+
+			label sex
+			`At first it seems normal with a Saryd, since their top half is just like a human. However, all the fun bits are at the bottom half. It is uncertain if you can ever look at a horse the same way again.`
+	
+	on daily
+		fail
+
+
+mission "Xenophile Arachne Hookup"
+	job
+	repeat
+	name "XENOSCUM: hook up with an Arachi"
+	description "Use a matchmaking app to hook up with an Arachi. Only 10 credits per use! (Disclaimer: The payment is non-refundable, XENOSCUM does not guarantee a match. Interspecies mating should only be done with a doctor's approval.)"
+	source
+		attributes "arach"
+	to accept
+		has "Coalition: First Contact: done"
+	on accept
+		payment -10
+		conversation
+			`You open up the app and start filling out information. You are a human pilot of unspecified gender looking for an Arachi...`
+			choice
+				`	"Male"`
+					goto male
+				`	"Female"`
+					goto female
+				`	"On second thought, I'd rather not..."`
+					decline
+			label male
+			branch hitmale
+				random < 40
+			`Unfortunately, you could not find a male Arachi who was interested in hooking up with you. Better luck next time!`
+				decline
+			label hitmale
+			action
+				"scored with alien" ++
+			goto sex
+
+			label female
+			branch hitfemale
+				random < 40
+			`Unfortunately, you could not find a female Arachi who was interested in hooking up with you. Better luck next time!`
+				decline
+			label hitfemale
+			action
+				"scored with alien" ++
+			goto sex
+
+			label sex
+			`Remember when you bought your first ship? All the thoughts of adventure that flowed through your mind as you signed the loan papers? Could you have imagined this? Would you be proud if you knew that one day you'd end up far from home doing the horizontal tango with a giant fucking spider?`
+				decline
+	
+	on daily
+		fail
+
+
+mission "Xenophile Kimek Hookup"
+	job
+	repeat
+	name "XENOSCUM: hook up with an Kimek"
+	description "Use a matchmaking app to hook up with an Kimek. Only 10 credits per use! (Disclaimer: The payment is non-refundable, XENOSCUM does not guarantee a match. Interspecies mating should only be done with a doctor's approval.)"
+	source
+		attributes "kimek"
+	to accept
+		has "Coalition: First Contact: done"
+	on accept
+		payment -10
+		conversation
+			`You open up the app and start filling out information. You are a human pilot of unspecified gender looking for a Kimek...`
+			choice
+				`	"Male"`
+					goto male
+				`	"Female"`
+					goto female
+				`	"On second thought, I'd rather not..."`
+					decline
+			label male
+			branch hitmale
+				random < 40
+			`Unfortunately, you could not find a male Kimek who was interested in hooking up with you. Better luck next time!`
+				decline
+			label hitmale
+			action
+				"scored with alien" ++
+			goto sex
+
+			label female
+			branch hitfemale
+				random < 40
+			`Unfortunately, you could not find a female Kimek who was interested in hooking up with you. Better luck next time!`
+				decline
+			label hitfemale
+			action
+				"scored with alien" ++
+			goto sex
+
+			label sex
+			`To your suprise, it turns out that mating with a Kimek does not involve a giant ball of dung.`
+				decline
+	
+	on daily
+		fail
+
+mission "Xenophile Kor Efreti Prostitute"
+	minor
+	source
+		attributes efret
+	to offer
+		random < 50
+	on offer
+		conversation
+			`While walking through the spaceport, you spot a Korath female in skimpy clothes loitering near an alley way. There must be some constants across cultures, because you can tell she is a prostitute. She spots you looking at her and nods, and says a few words you do not understand.`
+			choice
+				`	(Hold up a 1 credit chip)`
+					goto 1credit
+				`	(Hold up a 100 credit chip)`
+					goto 100credit
+				`	(Hold up a 10,000 credit chip)`
+					goto 10kcredit
+				`	(Walk away)`
+					decline
+			label 1credit
+			`The Korath female spits in your face and walks off.`
+				decline
+			label 100credit
+			`The Korath female takes the chip and leads you into the alley way, where she demonstrates a masterful use of her reptilian tongue on your body.`
+			action
+				payment -100
+				"scored with alien" ++
+				decline
+			label 10kcredit
+			`Though you still cannot understand what she is saying, the prostitute's excitement is obvious. She leads you by the hand to her dwelling, which while somewhat worn down, is cozy and clean. She offers you a very strong smelling drink, which is likely nothing more than industrial-grade ethanol. Over the next hour, she teaches you far more uses for a cloaca than you learned in high school biology.`
+			action
+				payment -10000
+				"scored with alien" ++
+				decline
+
+mission "Xenophile Sheragi Dream"
+	landing
+	invisible
+	to offer
+		has "Sheragi Archaeology: Epilogue: done"
+	destination "Zug"
+	
+	npc disable
+		government "Test Dummy"
+		system "Ildaria"
+		personality unconstrained heroic nemesis ramming
+		ship "Timer Ship" "Timer"
+		conversation
+			`Once again you are drifting through the cloud of dust that surrounds Ildaria, it occurs to you that you may be able to talk to the Archon again. You begin meditating, and after long hours a voice speaks inside your mind.`
+			scene "scene/eso0"
+			`"You wish to discuss something with me, human?"`
+			choice
+				`	"Could you show me what it is like to have sex with a Sheragi?"`
+				`	"No, I was just meditating."`
+					decline
+			`Long minutes pass before you get a response. "Okay. I was bored anyway, so I am willing to humor you. Would you like it to be a male Sheragi or a female?`
+			choice
+				`	"Male."`
+					goto male
+				`	"Female."`
+			`You find yourself in a forest on Skymoot. A Sheragi warrior maiden in resplendent armor emerges from the trees and grabs you, lifting you a full meter into the air to meet her eyes. When she speaks, you understand clearly, though you don't think she's talking in any human language.`
+			action
+				"scored with alien" ++
+			goto rest
+
+			label male
+			`You find yourself in a forest on Skymoot. A Sheragi warrior in resplendent armor emerges from the trees and grabs you, lifting you a full meter into the air to meet his eyes. When he speaks, you understand clearly, though you don't think he's talking in any human language.`
+			action
+				"scored with alien" ++
+			label rest
+			`"MONKEY! You are mine now. Satisfy me, and i might not kill you today."`
+			`After the passionate vision you awaken on your ship to find that you've soiled your clothes. You know little of Sheragi anatomy, so you don't know if they did in fact have teeth down there. Maybe you should ask Dr. Foster the next time you see him, as it's likely the Archon was having fun at your expense.`

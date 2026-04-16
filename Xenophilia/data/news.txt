@@ -1,0 +1,13 @@
+news "hai xenophile"
+	location
+		government "Hai"
+	name
+		word
+			"Xenophile"
+	message
+		word
+			`"`
+		word
+			"So many Hai on XENOSCUM have awful hygeine. I got fleas 3 times over the past month."
+		word
+			`"`
